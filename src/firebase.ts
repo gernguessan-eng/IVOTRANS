@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore";
+import { initializeFirestore } from "firebase/firestore";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { getStorage } from "firebase/storage";
 
@@ -28,7 +28,8 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
 }
 
 export const firebaseApp = initializeApp(firebaseConfig);
-export const db = getFirestore(firebaseApp);
+// Les champs non renseignés (undefined) sont ignorés au lieu de faire échouer l'enregistrement.
+export const db = initializeFirestore(firebaseApp, { ignoreUndefinedProperties: true });
 export const auth = getAuth(firebaseApp);
 // Utilisé pour les photos de véhicules et documents administratifs (carte grise, patente,
 // vignette, carte de transport, carte de stationnement) : ces images sont stockées dans

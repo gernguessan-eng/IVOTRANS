@@ -88,5 +88,6 @@ async function syncToFirestore<T extends { id: string }>(collectionName: string,
     ]);
   } catch (err) {
     console.error(`[Firestore] Échec de la synchronisation de "${collectionName}".`, err);
+    window.alert("Enregistrement en ligne échoué : vos dernières saisies ne sont pas sauvegardées. Détail : " + (err as Error).message);
   }
 }
